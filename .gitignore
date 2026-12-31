@@ -1,0 +1,10 @@
+data/**
+!data/raw/.gitkeep
+models/**
+!models/.gitkeep
+checkpoints/**
+!checkpoints/.gitkeep
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.env
