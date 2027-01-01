@@ -29,5 +29,13 @@ Attendu : `OK : ni perte ni doublon`.
 - Kafka n'a pas de volume : après `docker compose down`, relancer le streaming avec `--reset`.
 - Sur des données historiques, les fenêtres d'une heure sont peu remplies (`--window`, `--min-votes`).
 
-## Preuve (à remplir)
+## Preuve
+Kill du `spark-master` pendant le traitement, puis reprise **sans** `--reset` :
+reprise au lot tendances 26 / recos 16 (~320 notes), rattrapage jusqu'à
+`[recos] lot 50 : 1000 notes reçues au total`.
+
 Sortie de `check_stream.py` :
+```text
+envoyées=1000 traitées=1000 uniques=1000
+OK : ni perte ni doublon
+```
