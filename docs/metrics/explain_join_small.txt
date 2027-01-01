@@ -1,0 +1,241 @@
+== Physical Plan ==
+AdaptiveSparkPlan (39)
++- Project (38)
+   +- BroadcastHashJoin Inner BuildRight (37)
+      :- Filter (27)
+      :  +- InMemoryTableScan (1)
+      :        +- InMemoryRelation (2)
+      :              +- AdaptiveSparkPlan (26)
+                        +- == Final Plan ==
+                           * Project (15)
+                           +- * Project (14)
+                              +- * Filter (13)
+                                 +- Window (12)
+                                    +- WindowGroupLimit (11)
+                                       +- * Sort (10)
+                                          +- ShuffleQueryStage (9), Statistics(sizeInBytes=3.8 MiB, rowCount=1.01E+5)
+                                             +- Exchange (8)
+                                                +- WindowGroupLimit (7)
+                                                   +- * Sort (6)
+                                                      +- * Filter (5)
+                                                         +- * ColumnarToRow (4)
+                                                            +- Scan parquet  (3)
+                        +- == Initial Plan ==
+                           Project (25)
+                           +- Project (24)
+                              +- Filter (23)
+                                 +- Window (22)
+                                    +- WindowGroupLimit (21)
+                                       +- Sort (20)
+                                          +- Exchange (19)
+                                             +- WindowGroupLimit (18)
+                                                +- Sort (17)
+                                                   +- Filter (16)
+                                                      +- Scan parquet  (3)
+      +- BroadcastExchange (36)
+         +- Project (35)
+            +- SortAggregate (34)
+               +- Sort (33)
+                  +- Exchange (32)
+                     +- SortAggregate (31)
+                        +- Sort (30)
+                           +- Filter (29)
+                              +- Scan parquet  (28)
+
+
+(1) InMemoryTableScan
+Output [7]: [userId#0, movieId#1, rating#2, timestamp#3L, rating_ts#24, rating_year#30, rating_month#37]
+Arguments: [userId#0, movieId#1, rating#2, timestamp#3L, rating_ts#24, rating_year#30, rating_month#37], [isnotnull(movieId#1)]
+
+(2) InMemoryRelation
+Arguments: [userId#0, movieId#1, rating#2, timestamp#3L, rating_ts#24, rating_year#30, rating_month#37], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@57562b89,StorageLevel(disk, memory, deserialized, 1 replicas),AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(3) Project [userId#0, movieId#1, rating#2, timestamp#3L, rating_ts#24, year(cast(rating_ts#24 as date)) AS rating_year#30, month(cast(rating_ts#24 as date)) AS rating_month#37]
+   +- *(3) Project [userId#0, movieId#1, rating#2, timestamp#3L, timestamp_seconds(timestamp#3L) AS rating_ts#24]
+      +- *(3) Filter (rn#14 = 1)
+         +- Window [row_number() windowspecdefinition(userId#0, movieId#1, timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS rn#14], [userId#0, movieId#1], [timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST]
+            +- WindowGroupLimit [userId#0, movieId#1], [timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST], row_number(), 1, Final
+               +- *(2) Sort [userId#0 ASC NULLS FIRST, movieId#1 ASC NULLS FIRST, timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST], false, 0
+                  +- ShuffleQueryStage 0
+                     +- Exchange hashpartitioning(userId#0, movieId#1, 64), ENSURE_REQUIREMENTS, [plan_id=95]
+                        +- WindowGroupLimit [userId#0, movieId#1], [timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST], row_number(), 1, Partial
+                           +- *(1) Sort [userId#0 ASC NULLS FIRST, movieId#1 ASC NULLS FIRST, timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST], false, 0
+                              +- *(1) Filter (((isnotnull(rating#2) AND atleastnnonnulls(4, userId#0, movieId#1, rating#2, timestamp#3L)) AND (rating#2 >= 0.5)) AND (rating#2 <= 5.0))
+                                 +- *(1) ColumnarToRow
+                                    +- FileScan parquet [userId#0,movieId#1,rating#2,timestamp#3L] Batched: true, DataFilters: [isnotnull(rating#2), atleastnnonnulls(4, userId#0, movieId#1, rating#2, timestamp#3L), (rating#2..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/app/data/bronze/small/ratings], PartitionFilters: [], PushedFilters: [IsNotNull(rating), GreaterThanOrEqual(rating,0.5), LessThanOrEqual(rating,5.0)], ReadSchema: struct<userId:int,movieId:int,rating:float,timestamp:bigint>
++- == Initial Plan ==
+   Project [userId#0, movieId#1, rating#2, timestamp#3L, rating_ts#24, year(cast(rating_ts#24 as date)) AS rating_year#30, month(cast(rating_ts#24 as date)) AS rating_month#37]
+   +- Project [userId#0, movieId#1, rating#2, timestamp#3L, timestamp_seconds(timestamp#3L) AS rating_ts#24]
+      +- Filter (rn#14 = 1)
+         +- Window [row_number() windowspecdefinition(userId#0, movieId#1, timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS rn#14], [userId#0, movieId#1], [timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST]
+            +- WindowGroupLimit [userId#0, movieId#1], [timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST], row_number(), 1, Final
+               +- Sort [userId#0 ASC NULLS FIRST, movieId#1 ASC NULLS FIRST, timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST], false, 0
+                  +- Exchange hashpartitioning(userId#0, movieId#1, 64), ENSURE_REQUIREMENTS, [plan_id=40]
+                     +- WindowGroupLimit [userId#0, movieId#1], [timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST], row_number(), 1, Partial
+                        +- Sort [userId#0 ASC NULLS FIRST, movieId#1 ASC NULLS FIRST, timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST], false, 0
+                           +- Filter (((isnotnull(rating#2) AND atleastnnonnulls(4, userId#0, movieId#1, rating#2, timestamp#3L)) AND (rating#2 >= 0.5)) AND (rating#2 <= 5.0))
+                              +- FileScan parquet [userId#0,movieId#1,rating#2,timestamp#3L] Batched: true, DataFilters: [isnotnull(rating#2), atleastnnonnulls(4, userId#0, movieId#1, rating#2, timestamp#3L), (rating#2..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/app/data/bronze/small/ratings], PartitionFilters: [], PushedFilters: [IsNotNull(rating), GreaterThanOrEqual(rating,0.5), LessThanOrEqual(rating,5.0)], ReadSchema: struct<userId:int,movieId:int,rating:float,timestamp:bigint>
+,None)
+
+(3) Scan parquet 
+Output [4]: [userId#0, movieId#1, rating#2, timestamp#3L]
+Batched: true
+Location: InMemoryFileIndex [file:/app/data/bronze/small/ratings]
+PushedFilters: [IsNotNull(rating), GreaterThanOrEqual(rating,0.5), LessThanOrEqual(rating,5.0)]
+ReadSchema: struct<userId:int,movieId:int,rating:float,timestamp:bigint>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [4]: [userId#0, movieId#1, rating#2, timestamp#3L]
+
+(5) Filter [codegen id : 1]
+Input [4]: [userId#0, movieId#1, rating#2, timestamp#3L]
+Condition : (((isnotnull(rating#2) AND atleastnnonnulls(4, userId#0, movieId#1, rating#2, timestamp#3L)) AND (rating#2 >= 0.5)) AND (rating#2 <= 5.0))
+
+(6) Sort [codegen id : 1]
+Input [4]: [userId#0, movieId#1, rating#2, timestamp#3L]
+Arguments: [userId#0 ASC NULLS FIRST, movieId#1 ASC NULLS FIRST, timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST], false, 0
+
+(7) WindowGroupLimit
+Input [4]: [userId#0, movieId#1, rating#2, timestamp#3L]
+Arguments: [userId#0, movieId#1], [timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST], row_number(), 1, Partial
+
+(8) Exchange
+Input [4]: [userId#0, movieId#1, rating#2, timestamp#3L]
+Arguments: hashpartitioning(userId#0, movieId#1, 64), ENSURE_REQUIREMENTS, [plan_id=95]
+
+(9) ShuffleQueryStage
+Output [4]: [userId#0, movieId#1, rating#2, timestamp#3L]
+Arguments: 0
+
+(10) Sort [codegen id : 2]
+Input [4]: [userId#0, movieId#1, rating#2, timestamp#3L]
+Arguments: [userId#0 ASC NULLS FIRST, movieId#1 ASC NULLS FIRST, timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST], false, 0
+
+(11) WindowGroupLimit
+Input [4]: [userId#0, movieId#1, rating#2, timestamp#3L]
+Arguments: [userId#0, movieId#1], [timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST], row_number(), 1, Final
+
+(12) Window
+Input [4]: [userId#0, movieId#1, rating#2, timestamp#3L]
+Arguments: [row_number() windowspecdefinition(userId#0, movieId#1, timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS rn#14], [userId#0, movieId#1], [timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST]
+
+(13) Filter [codegen id : 3]
+Input [5]: [userId#0, movieId#1, rating#2, timestamp#3L, rn#14]
+Condition : (rn#14 = 1)
+
+(14) Project [codegen id : 3]
+Output [5]: [userId#0, movieId#1, rating#2, timestamp#3L, timestamp_seconds(timestamp#3L) AS rating_ts#24]
+Input [5]: [userId#0, movieId#1, rating#2, timestamp#3L, rn#14]
+
+(15) Project [codegen id : 3]
+Output [7]: [userId#0, movieId#1, rating#2, timestamp#3L, rating_ts#24, year(cast(rating_ts#24 as date)) AS rating_year#30, month(cast(rating_ts#24 as date)) AS rating_month#37]
+Input [5]: [userId#0, movieId#1, rating#2, timestamp#3L, rating_ts#24]
+
+(16) Filter
+Input [4]: [userId#0, movieId#1, rating#2, timestamp#3L]
+Condition : (((isnotnull(rating#2) AND atleastnnonnulls(4, userId#0, movieId#1, rating#2, timestamp#3L)) AND (rating#2 >= 0.5)) AND (rating#2 <= 5.0))
+
+(17) Sort
+Input [4]: [userId#0, movieId#1, rating#2, timestamp#3L]
+Arguments: [userId#0 ASC NULLS FIRST, movieId#1 ASC NULLS FIRST, timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST], false, 0
+
+(18) WindowGroupLimit
+Input [4]: [userId#0, movieId#1, rating#2, timestamp#3L]
+Arguments: [userId#0, movieId#1], [timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST], row_number(), 1, Partial
+
+(19) Exchange
+Input [4]: [userId#0, movieId#1, rating#2, timestamp#3L]
+Arguments: hashpartitioning(userId#0, movieId#1, 64), ENSURE_REQUIREMENTS, [plan_id=40]
+
+(20) Sort
+Input [4]: [userId#0, movieId#1, rating#2, timestamp#3L]
+Arguments: [userId#0 ASC NULLS FIRST, movieId#1 ASC NULLS FIRST, timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST], false, 0
+
+(21) WindowGroupLimit
+Input [4]: [userId#0, movieId#1, rating#2, timestamp#3L]
+Arguments: [userId#0, movieId#1], [timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST], row_number(), 1, Final
+
+(22) Window
+Input [4]: [userId#0, movieId#1, rating#2, timestamp#3L]
+Arguments: [row_number() windowspecdefinition(userId#0, movieId#1, timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS rn#14], [userId#0, movieId#1], [timestamp#3L DESC NULLS LAST, rating#2 DESC NULLS LAST]
+
+(23) Filter
+Input [5]: [userId#0, movieId#1, rating#2, timestamp#3L, rn#14]
+Condition : (rn#14 = 1)
+
+(24) Project
+Output [5]: [userId#0, movieId#1, rating#2, timestamp#3L, timestamp_seconds(timestamp#3L) AS rating_ts#24]
+Input [5]: [userId#0, movieId#1, rating#2, timestamp#3L, rn#14]
+
+(25) Project
+Output [7]: [userId#0, movieId#1, rating#2, timestamp#3L, rating_ts#24, year(cast(rating_ts#24 as date)) AS rating_year#30, month(cast(rating_ts#24 as date)) AS rating_month#37]
+Input [5]: [userId#0, movieId#1, rating#2, timestamp#3L, rating_ts#24]
+
+(26) AdaptiveSparkPlan
+Output [7]: [userId#0, movieId#1, rating#2, timestamp#3L, rating_ts#24, rating_year#30, rating_month#37]
+Arguments: isFinalPlan=true
+
+(27) Filter
+Input [7]: [userId#0, movieId#1, rating#2, timestamp#3L, rating_ts#24, rating_year#30, rating_month#37]
+Condition : isnotnull(movieId#1)
+
+(28) Scan parquet 
+Output [3]: [movieId#80, title#81, genres#82]
+Batched: true
+Location: InMemoryFileIndex [file:/app/data/bronze/small/movies]
+PushedFilters: [IsNotNull(movieId)]
+ReadSchema: struct<movieId:int,title:string,genres:string>
+
+(29) Filter
+Input [3]: [movieId#80, title#81, genres#82]
+Condition : isnotnull(movieId#80)
+
+(30) Sort
+Input [3]: [movieId#80, title#81, genres#82]
+Arguments: [movieId#80 ASC NULLS FIRST], false, 0
+
+(31) SortAggregate
+Input [3]: [movieId#80, title#81, genres#82]
+Keys [1]: [movieId#80]
+Functions [2]: [partial_first(title#81, false), partial_first(genres#82, false)]
+Aggregate Attributes [4]: [first#3287, valueSet#3288, first#3289, valueSet#3290]
+Results [5]: [movieId#80, first#3291, valueSet#3292, first#3293, valueSet#3294]
+
+(32) Exchange
+Input [5]: [movieId#80, first#3291, valueSet#3292, first#3293, valueSet#3294]
+Arguments: hashpartitioning(movieId#80, 64), ENSURE_REQUIREMENTS, [plan_id=3216]
+
+(33) Sort
+Input [5]: [movieId#80, first#3291, valueSet#3292, first#3293, valueSet#3294]
+Arguments: [movieId#80 ASC NULLS FIRST], false, 0
+
+(34) SortAggregate
+Input [5]: [movieId#80, first#3291, valueSet#3292, first#3293, valueSet#3294]
+Keys [1]: [movieId#80]
+Functions [2]: [first(title#81, false), first(genres#82, false)]
+Aggregate Attributes [2]: [first(title#81)()#3248, first(genres#82)()#3250]
+Results [3]: [movieId#80, first(title#81)()#3248 AS title#3249, first(genres#82)()#3250 AS genres#3251]
+
+(35) Project
+Output [4]: [movieId#80, title#3249, genres#3251, CASE WHEN NOT (regexp_extract(title#3249, \((\d{4})\)\s*$, 1) = ) THEN cast(regexp_extract(title#3249, \((\d{4})\)\s*$, 1) as int) END AS release_year#87]
+Input [3]: [movieId#80, title#3249, genres#3251]
+
+(36) BroadcastExchange
+Input [4]: [movieId#80, title#3249, genres#3251, release_year#87]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, true] as bigint)),false), [plan_id=3221]
+
+(37) BroadcastHashJoin
+Left keys [1]: [movieId#1]
+Right keys [1]: [movieId#80]
+Join type: Inner
+Join condition: None
+
+(38) Project
+Output [10]: [movieId#1, userId#0, rating#2, timestamp#3L, rating_ts#24, rating_year#30, rating_month#37, title#3249, genres#3251, release_year#87]
+Input [11]: [userId#0, movieId#1, rating#2, timestamp#3L, rating_ts#24, rating_year#30, rating_month#37, movieId#80, title#3249, genres#3251, release_year#87]
+
+(39) AdaptiveSparkPlan
+Output [10]: [movieId#1, userId#0, rating#2, timestamp#3L, rating_ts#24, rating_year#30, rating_month#37, title#3249, genres#3251, release_year#87]
+Arguments: isFinalPlan=false
+
+

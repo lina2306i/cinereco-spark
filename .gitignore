@@ -8,3 +8,11 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 .env
+
+# Fichiers locaux de travail (non livrés)
+AGENTS.md
+docs/cahier_des_charges.md
+docs/GUIDE_TEST_MANUEL.md
+docs/PROMPT_AUDIT.md
+docs/cinereco_agent_prompt_guide.md
+docs/journal.md

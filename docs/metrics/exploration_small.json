@@ -1,0 +1,2975 @@
+{
+  "notes_brutes": 100836,
+  "notes_nettoyees": 100836,
+  "films_sans_annee": 13,
+  "decoupage": {
+    "train": 80570,
+    "val": 10086,
+    "test": 10180
+  },
+  "requetes": {
+    "distribution": [
+      {
+        "n": 100836,
+        "moyenne": 3.501556983616962,
+        "mediane": 3.5,
+        "ecart_type": 1.042529239060635
+      }
+    ],
+    "longue_traine": [
+      {
+        "part_films": 0.22881530234471412
+      }
+    ],
+    "biais_utilisateurs": [
+      {
+        "profil": "indulgent",
+        "userId": 523,
+        "moyenne": 4.693333333333333,
+        "n": 75
+      },
+      {
+        "profil": "indulgent",
+        "userId": 348,
+        "moyenne": 4.672727272727273,
+        "n": 55
+      },
+      {
+        "profil": "indulgent",
+        "userId": 171,
+        "moyenne": 4.634146341463414,
+        "n": 82
+      },
+      {
+        "profil": "indulgent",
+        "userId": 452,
+        "moyenne": 4.556930693069307,
+        "n": 202
+      },
+      {
+        "profil": "indulgent",
+        "userId": 43,
+        "moyenne": 4.552631578947368,
+        "n": 114
+      },
+      {
+        "profil": "indulgent",
+        "userId": 122,
+        "moyenne": 4.546232876712328,
+        "n": 292
+      },
+      {
+        "profil": "indulgent",
+        "userId": 52,
+        "moyenne": 4.476923076923077,
+        "n": 130
+      },
+      {
+        "profil": "indulgent",
+        "userId": 168,
+        "moyenne": 4.462765957446808,
+        "n": 94
+      },
+      {
+        "profil": "indulgent",
+        "userId": 417,
+        "moyenne": 4.462686567164179,
+        "n": 67
+      },
+      {
+        "profil": "indulgent",
+        "userId": 543,
+        "moyenne": 4.453947368421052,
+        "n": 76
+      },
+      {
+        "profil": "indulgent",
+        "userId": 601,
+        "moyenne": 4.425742574257426,
+        "n": 101
+      },
+      {
+        "profil": "indulgent",
+        "userId": 413,
+        "moyenne": 4.410714285714286,
+        "n": 56
+      },
+      {
+        "profil": "indulgent",
+        "userId": 475,
+        "moyenne": 4.409677419354839,
+        "n": 155
+      },
+      {
+        "profil": "indulgent",
+        "userId": 1,
+        "moyenne": 4.366379310344827,
+        "n": 232
+      },
+      {
+        "profil": "indulgent",
+        "userId": 586,
+        "moyenne": 4.365384615384615,
+        "n": 208
+      },
+      {
+        "profil": "indulgent",
+        "userId": 59,
+        "moyenne": 4.355140186915888,
+        "n": 107
+      },
+      {
+        "profil": "indulgent",
+        "userId": 553,
+        "moyenne": 4.337349397590361,
+        "n": 83
+      },
+      {
+        "profil": "indulgent",
+        "userId": 585,
+        "moyenne": 4.336065573770492,
+        "n": 61
+      },
+      {
+        "profil": "indulgent",
+        "userId": 70,
+        "moyenne": 4.32258064516129,
+        "n": 62
+      },
+      {
+        "profil": "indulgent",
+        "userId": 336,
+        "moyenne": 4.321428571428571,
+        "n": 56
+      },
+      {
+        "profil": "severe",
+        "userId": 139,
+        "moyenne": 2.1443298969072164,
+        "n": 194
+      },
+      {
+        "profil": "severe",
+        "userId": 153,
+        "moyenne": 2.217877094972067,
+        "n": 179
+      },
+      {
+        "profil": "severe",
+        "userId": 567,
+        "moyenne": 2.2454545454545456,
+        "n": 385
+      },
+      {
+        "profil": "severe",
+        "userId": 298,
+        "moyenne": 2.363684771033014,
+        "n": 939
+      },
+      {
+        "profil": "severe",
+        "userId": 517,
+        "moyenne": 2.38625,
+        "n": 400
+      },
+      {
+        "profil": "severe",
+        "userId": 308,
+        "moyenne": 2.4260869565217393,
+        "n": 115
+      },
+      {
+        "profil": "severe",
+        "userId": 22,
+        "moyenne": 2.5714285714285716,
+        "n": 119
+      },
+      {
+        "profil": "severe",
+        "userId": 571,
+        "moyenne": 2.5714285714285716,
+        "n": 112
+      },
+      {
+        "profil": "severe",
+        "userId": 297,
+        "moyenne": 2.5972222222222223,
+        "n": 72
+      },
+      {
+        "profil": "severe",
+        "userId": 19,
+        "moyenne": 2.607396870554765,
+        "n": 703
+      },
+      {
+        "profil": "severe",
+        "userId": 294,
+        "moyenne": 2.610983981693364,
+        "n": 437
+      },
+      {
+        "profil": "severe",
+        "userId": 287,
+        "moyenne": 2.6217105263157894,
+        "n": 152
+      },
+      {
+        "profil": "severe",
+        "userId": 36,
+        "moyenne": 2.6333333333333333,
+        "n": 60
+      },
+      {
+        "profil": "severe",
+        "userId": 428,
+        "moyenne": 2.64,
+        "n": 300
+      },
+      {
+        "profil": "severe",
+        "userId": 599,
+        "moyenne": 2.6420500403551253,
+        "n": 2478
+      },
+      {
+        "profil": "severe",
+        "userId": 307,
+        "moyenne": 2.6656410256410257,
+        "n": 975
+      },
+      {
+        "profil": "severe",
+        "userId": 160,
+        "moyenne": 2.708237986270023,
+        "n": 437
+      },
+      {
+        "profil": "severe",
+        "userId": 149,
+        "moyenne": 2.7241379310344827,
+        "n": 58
+      },
+      {
+        "profil": "severe",
+        "userId": 386,
+        "moyenne": 2.75,
+        "n": 68
+      },
+      {
+        "profil": "severe",
+        "userId": 365,
+        "moyenne": 2.7509025270758123,
+        "n": 277
+      }
+    ],
+    "top_genre": [
+      {
+        "genre": "Action",
+        "movieId": 168252,
+        "moyenne": 4.28,
+        "n": 25,
+        "rang": 1
+      },
+      {
+        "genre": "Action",
+        "movieId": 2959,
+        "moyenne": 4.272935779816514,
+        "n": 218,
+        "rang": 2
+      },
+      {
+        "genre": "Action",
+        "movieId": 58559,
+        "moyenne": 4.238255033557047,
+        "n": 149,
+        "rang": 3
+      },
+      {
+        "genre": "Action",
+        "movieId": 1197,
+        "moyenne": 4.232394366197183,
+        "n": 142,
+        "rang": 4
+      },
+      {
+        "genre": "Action",
+        "movieId": 260,
+        "moyenne": 4.231075697211155,
+        "n": 251,
+        "rang": 5
+      },
+      {
+        "genre": "Adventure",
+        "movieId": 1204,
+        "moyenne": 4.3,
+        "n": 45,
+        "rang": 1
+      },
+      {
+        "genre": "Adventure",
+        "movieId": 1197,
+        "moyenne": 4.232394366197183,
+        "n": 142,
+        "rang": 2
+      },
+      {
+        "genre": "Adventure",
+        "movieId": 260,
+        "moyenne": 4.231075697211155,
+        "n": 251,
+        "rang": 3
+      },
+      {
+        "genre": "Adventure",
+        "movieId": 1196,
+        "moyenne": 4.2156398104265405,
+        "n": 211,
+        "rang": 4
+      },
+      {
+        "genre": "Adventure",
+        "movieId": 1198,
+        "moyenne": 4.2075,
+        "n": 200,
+        "rang": 5
+      },
+      {
+        "genre": "Animation",
+        "movieId": 5618,
+        "moyenne": 4.155172413793103,
+        "n": 87,
+        "rang": 1
+      },
+      {
+        "genre": "Animation",
+        "movieId": 741,
+        "moyenne": 4.148148148148148,
+        "n": 27,
+        "rang": 2
+      },
+      {
+        "genre": "Animation",
+        "movieId": 78499,
+        "moyenne": 4.109090909090909,
+        "n": 55,
+        "rang": 3
+      },
+      {
+        "genre": "Animation",
+        "movieId": 720,
+        "moyenne": 4.092592592592593,
+        "n": 27,
+        "rang": 4
+      },
+      {
+        "genre": "Animation",
+        "movieId": 1223,
+        "moyenne": 4.089285714285714,
+        "n": 28,
+        "rang": 5
+      },
+      {
+        "genre": "Children",
+        "movieId": 78499,
+        "moyenne": 4.109090909090909,
+        "n": 55,
+        "rang": 1
+      },
+      {
+        "genre": "Children",
+        "movieId": 1223,
+        "moyenne": 4.089285714285714,
+        "n": 28,
+        "rang": 2
+      },
+      {
+        "genre": "Children",
+        "movieId": 6350,
+        "moyenne": 4.0625,
+        "n": 24,
+        "rang": 3
+      },
+      {
+        "genre": "Children",
+        "movieId": 60069,
+        "moyenne": 4.0576923076923075,
+        "n": 104,
+        "rang": 4
+      },
+      {
+        "genre": "Children",
+        "movieId": 2761,
+        "moyenne": 4.051282051282051,
+        "n": 39,
+        "rang": 5
+      },
+      {
+        "genre": "Comedy",
+        "movieId": 898,
+        "moyenne": 4.310344827586207,
+        "n": 29,
+        "rang": 1
+      },
+      {
+        "genre": "Comedy",
+        "movieId": 1235,
+        "moyenne": 4.288461538461538,
+        "n": 26,
+        "rang": 2
+      },
+      {
+        "genre": "Comedy",
+        "movieId": 750,
+        "moyenne": 4.268041237113402,
+        "n": 97,
+        "rang": 3
+      },
+      {
+        "genre": "Comedy",
+        "movieId": 1197,
+        "moyenne": 4.232394366197183,
+        "n": 142,
+        "rang": 4
+      },
+      {
+        "genre": "Comedy",
+        "movieId": 296,
+        "moyenne": 4.197068403908795,
+        "n": 307,
+        "rang": 5
+      },
+      {
+        "genre": "Crime",
+        "movieId": 318,
+        "moyenne": 4.429022082018927,
+        "n": 317,
+        "rang": 1
+      },
+      {
+        "genre": "Crime",
+        "movieId": 858,
+        "moyenne": 4.2890625,
+        "n": 192,
+        "rang": 2
+      },
+      {
+        "genre": "Crime",
+        "movieId": 2959,
+        "moyenne": 4.272935779816514,
+        "n": 218,
+        "rang": 3
+      },
+      {
+        "genre": "Crime",
+        "movieId": 1221,
+        "moyenne": 4.25968992248062,
+        "n": 129,
+        "rang": 4
+      },
+      {
+        "genre": "Crime",
+        "movieId": 48516,
+        "moyenne": 4.252336448598131,
+        "n": 107,
+        "rang": 5
+      },
+      {
+        "genre": "Documentary",
+        "movieId": 246,
+        "moyenne": 4.293103448275862,
+        "n": 29,
+        "rang": 1
+      },
+      {
+        "genre": "Documentary",
+        "movieId": 2064,
+        "moyenne": 3.838709677419355,
+        "n": 31,
+        "rang": 2
+      },
+      {
+        "genre": "Documentary",
+        "movieId": 5669,
+        "moyenne": 3.7758620689655173,
+        "n": 58,
+        "rang": 3
+      },
+      {
+        "genre": "Documentary",
+        "movieId": 8464,
+        "moyenne": 3.51,
+        "n": 50,
+        "rang": 4
+      },
+      {
+        "genre": "Documentary",
+        "movieId": 8622,
+        "moyenne": 3.4864864864864864,
+        "n": 37,
+        "rang": 5
+      },
+      {
+        "genre": "Drama",
+        "movieId": 1104,
+        "moyenne": 4.475,
+        "n": 20,
+        "rang": 1
+      },
+      {
+        "genre": "Drama",
+        "movieId": 318,
+        "moyenne": 4.429022082018927,
+        "n": 317,
+        "rang": 2
+      },
+      {
+        "genre": "Drama",
+        "movieId": 922,
+        "moyenne": 4.333333333333333,
+        "n": 27,
+        "rang": 3
+      },
+      {
+        "genre": "Drama",
+        "movieId": 898,
+        "moyenne": 4.310344827586207,
+        "n": 29,
+        "rang": 4
+      },
+      {
+        "genre": "Drama",
+        "movieId": 1204,
+        "moyenne": 4.3,
+        "n": 45,
+        "rang": 5
+      },
+      {
+        "genre": "Fantasy",
+        "movieId": 1197,
+        "moyenne": 4.232394366197183,
+        "n": 142,
+        "rang": 1
+      },
+      {
+        "genre": "Fantasy",
+        "movieId": 1199,
+        "moyenne": 4.177966101694915,
+        "n": 59,
+        "rang": 2
+      },
+      {
+        "genre": "Fantasy",
+        "movieId": 1136,
+        "moyenne": 4.161764705882353,
+        "n": 136,
+        "rang": 3
+      },
+      {
+        "genre": "Fantasy",
+        "movieId": 5618,
+        "moyenne": 4.155172413793103,
+        "n": 87,
+        "rang": 4
+      },
+      {
+        "genre": "Fantasy",
+        "movieId": 7153,
+        "moyenne": 4.118918918918919,
+        "n": 185,
+        "rang": 5
+      },
+      {
+        "genre": "Film-Noir",
+        "movieId": 922,
+        "moyenne": 4.333333333333333,
+        "n": 27,
+        "rang": 1
+      },
+      {
+        "genre": "Film-Noir",
+        "movieId": 930,
+        "moyenne": 4.25,
+        "n": 20,
+        "rang": 2
+      },
+      {
+        "genre": "Film-Noir",
+        "movieId": 1212,
+        "moyenne": 4.229166666666667,
+        "n": 24,
+        "rang": 3
+      },
+      {
+        "genre": "Film-Noir",
+        "movieId": 1245,
+        "moyenne": 4.225,
+        "n": 20,
+        "rang": 4
+      },
+      {
+        "genre": "Film-Noir",
+        "movieId": 1252,
+        "moyenne": 4.211864406779661,
+        "n": 59,
+        "rang": 5
+      },
+      {
+        "genre": "Horror",
+        "movieId": 2160,
+        "moyenne": 4.171875,
+        "n": 32,
+        "rang": 1
+      },
+      {
+        "genre": "Horror",
+        "movieId": 593,
+        "moyenne": 4.161290322580645,
+        "n": 279,
+        "rang": 2
+      },
+      {
+        "genre": "Horror",
+        "movieId": 1258,
+        "moyenne": 4.08256880733945,
+        "n": 109,
+        "rang": 3
+      },
+      {
+        "genre": "Horror",
+        "movieId": 1261,
+        "moyenne": 4.044117647058823,
+        "n": 34,
+        "rang": 4
+      },
+      {
+        "genre": "Horror",
+        "movieId": 1215,
+        "moyenne": 4.03921568627451,
+        "n": 51,
+        "rang": 5
+      },
+      {
+        "genre": "IMAX",
+        "movieId": 58559,
+        "moyenne": 4.238255033557047,
+        "n": 149,
+        "rang": 1
+      },
+      {
+        "genre": "IMAX",
+        "movieId": 78499,
+        "moyenne": 4.109090909090909,
+        "n": 55,
+        "rang": 2
+      },
+      {
+        "genre": "IMAX",
+        "movieId": 79132,
+        "moyenne": 4.066433566433567,
+        "n": 143,
+        "rang": 3
+      },
+      {
+        "genre": "IMAX",
+        "movieId": 105504,
+        "moyenne": 4.0476190476190474,
+        "n": 21,
+        "rang": 4
+      },
+      {
+        "genre": "IMAX",
+        "movieId": 91529,
+        "moyenne": 3.9934210526315788,
+        "n": 76,
+        "rang": 5
+      },
+      {
+        "genre": "Musical",
+        "movieId": 899,
+        "moyenne": 4.074468085106383,
+        "n": 47,
+        "rang": 1
+      },
+      {
+        "genre": "Musical",
+        "movieId": 914,
+        "moyenne": 4.042857142857143,
+        "n": 35,
+        "rang": 2
+      },
+      {
+        "genre": "Musical",
+        "movieId": 3910,
+        "moyenne": 3.975,
+        "n": 20,
+        "rang": 3
+      },
+      {
+        "genre": "Musical",
+        "movieId": 364,
+        "moyenne": 3.941860465116279,
+        "n": 172,
+        "rang": 4
+      },
+      {
+        "genre": "Musical",
+        "movieId": 1035,
+        "moyenne": 3.9375,
+        "n": 64,
+        "rang": 5
+      },
+      {
+        "genre": "Mystery",
+        "movieId": 904,
+        "moyenne": 4.261904761904762,
+        "n": 84,
+        "rang": 1
+      },
+      {
+        "genre": "Mystery",
+        "movieId": 50,
+        "moyenne": 4.237745098039215,
+        "n": 204,
+        "rang": 2
+      },
+      {
+        "genre": "Mystery",
+        "movieId": 1212,
+        "moyenne": 4.229166666666667,
+        "n": 24,
+        "rang": 3
+      },
+      {
+        "genre": "Mystery",
+        "movieId": 933,
+        "moyenne": 4.217391304347826,
+        "n": 23,
+        "rang": 4
+      },
+      {
+        "genre": "Mystery",
+        "movieId": 1252,
+        "moyenne": 4.211864406779661,
+        "n": 59,
+        "rang": 5
+      },
+      {
+        "genre": "Romance",
+        "movieId": 922,
+        "moyenne": 4.333333333333333,
+        "n": 27,
+        "rang": 1
+      },
+      {
+        "genre": "Romance",
+        "movieId": 898,
+        "moyenne": 4.310344827586207,
+        "n": 29,
+        "rang": 2
+      },
+      {
+        "genre": "Romance",
+        "movieId": 1235,
+        "moyenne": 4.288461538461538,
+        "n": 26,
+        "rang": 3
+      },
+      {
+        "genre": "Romance",
+        "movieId": 930,
+        "moyenne": 4.25,
+        "n": 20,
+        "rang": 4
+      },
+      {
+        "genre": "Romance",
+        "movieId": 912,
+        "moyenne": 4.24,
+        "n": 100,
+        "rang": 5
+      },
+      {
+        "genre": "Sci-Fi",
+        "movieId": 168252,
+        "moyenne": 4.28,
+        "n": 25,
+        "rang": 1
+      },
+      {
+        "genre": "Sci-Fi",
+        "movieId": 260,
+        "moyenne": 4.231075697211155,
+        "n": 251,
+        "rang": 2
+      },
+      {
+        "genre": "Sci-Fi",
+        "movieId": 1196,
+        "moyenne": 4.2156398104265405,
+        "n": 211,
+        "rang": 3
+      },
+      {
+        "genre": "Sci-Fi",
+        "movieId": 2571,
+        "moyenne": 4.192446043165468,
+        "n": 278,
+        "rang": 4
+      },
+      {
+        "genre": "Sci-Fi",
+        "movieId": 1199,
+        "moyenne": 4.177966101694915,
+        "n": 59,
+        "rang": 5
+      },
+      {
+        "genre": "Thriller",
+        "movieId": 2959,
+        "moyenne": 4.272935779816514,
+        "n": 218,
+        "rang": 1
+      },
+      {
+        "genre": "Thriller",
+        "movieId": 904,
+        "moyenne": 4.261904761904762,
+        "n": 84,
+        "rang": 2
+      },
+      {
+        "genre": "Thriller",
+        "movieId": 48516,
+        "moyenne": 4.252336448598131,
+        "n": 107,
+        "rang": 3
+      },
+      {
+        "genre": "Thriller",
+        "movieId": 1267,
+        "moyenne": 4.25,
+        "n": 30,
+        "rang": 4
+      },
+      {
+        "genre": "Thriller",
+        "movieId": 930,
+        "moyenne": 4.25,
+        "n": 20,
+        "rang": 5
+      },
+      {
+        "genre": "War",
+        "movieId": 1204,
+        "moyenne": 4.3,
+        "n": 45,
+        "rang": 1
+      },
+      {
+        "genre": "War",
+        "movieId": 750,
+        "moyenne": 4.268041237113402,
+        "n": 97,
+        "rang": 2
+      },
+      {
+        "genre": "War",
+        "movieId": 1267,
+        "moyenne": 4.25,
+        "n": 30,
+        "rang": 3
+      },
+      {
+        "genre": "War",
+        "movieId": 527,
+        "moyenne": 4.225,
+        "n": 220,
+        "rang": 4
+      },
+      {
+        "genre": "War",
+        "movieId": 1208,
+        "moyenne": 4.219626168224299,
+        "n": 107,
+        "rang": 5
+      },
+      {
+        "genre": "Western",
+        "movieId": 3681,
+        "moyenne": 4.151515151515151,
+        "n": 33,
+        "rang": 1
+      },
+      {
+        "genre": "Western",
+        "movieId": 1201,
+        "moyenne": 4.145833333333333,
+        "n": 72,
+        "rang": 2
+      },
+      {
+        "genre": "Western",
+        "movieId": 3037,
+        "moyenne": 4.145833333333333,
+        "n": 24,
+        "rang": 3
+      },
+      {
+        "genre": "Western",
+        "movieId": 56782,
+        "moyenne": 4.142857142857143,
+        "n": 28,
+        "rang": 4
+      },
+      {
+        "genre": "Western",
+        "movieId": 1266,
+        "moyenne": 4.111111111111111,
+        "n": 45,
+        "rang": 5
+      }
+    ],
+    "top_decennie": [
+      {
+        "decennie": 1920,
+        "movieId": 2010,
+        "title": "Metropolis (1927)",
+        "moyenne": 3.857142857142857,
+        "n": 21,
+        "rang": 1
+      },
+      {
+        "decennie": 1930,
+        "movieId": 919,
+        "title": "Wizard of Oz, The (1939)",
+        "moyenne": 3.880434782608696,
+        "n": 92,
+        "rang": 1
+      },
+      {
+        "decennie": 1930,
+        "movieId": 1256,
+        "title": "Duck Soup (1933)",
+        "moyenne": 3.8043478260869565,
+        "n": 23,
+        "rang": 2
+      },
+      {
+        "decennie": 1930,
+        "movieId": 3462,
+        "title": "Modern Times (1936)",
+        "moyenne": 3.72,
+        "n": 25,
+        "rang": 3
+      },
+      {
+        "decennie": 1930,
+        "movieId": 920,
+        "title": "Gone with the Wind (1939)",
+        "moyenne": 3.6444444444444444,
+        "n": 45,
+        "rang": 4
+      },
+      {
+        "decennie": 1930,
+        "movieId": 2366,
+        "title": "King Kong (1933)",
+        "moyenne": 3.64,
+        "n": 25,
+        "rang": 5
+      },
+      {
+        "decennie": 1940,
+        "movieId": 898,
+        "title": "Philadelphia Story, The (1940)",
+        "moyenne": 4.310344827586207,
+        "n": 29,
+        "rang": 1
+      },
+      {
+        "decennie": 1940,
+        "movieId": 930,
+        "title": "Notorious (1946)",
+        "moyenne": 4.25,
+        "n": 20,
+        "rang": 2
+      },
+      {
+        "decennie": 1940,
+        "movieId": 912,
+        "title": "Casablanca (1942)",
+        "moyenne": 4.24,
+        "n": 100,
+        "rang": 3
+      },
+      {
+        "decennie": 1940,
+        "movieId": 1212,
+        "title": "Third Man, The (1949)",
+        "moyenne": 4.229166666666667,
+        "n": 24,
+        "rang": 4
+      },
+      {
+        "decennie": 1940,
+        "movieId": 913,
+        "title": "Maltese Falcon, The (1941)",
+        "moyenne": 4.170454545454546,
+        "n": 44,
+        "rang": 5
+      },
+      {
+        "decennie": 1950,
+        "movieId": 1104,
+        "title": "Streetcar Named Desire, A (1951)",
+        "moyenne": 4.475,
+        "n": 20,
+        "rang": 1
+      },
+      {
+        "decennie": 1950,
+        "movieId": 922,
+        "title": "Sunset Blvd. (a.k.a. Sunset Boulevard) (1950)",
+        "moyenne": 4.333333333333333,
+        "n": 27,
+        "rang": 2
+      },
+      {
+        "decennie": 1950,
+        "movieId": 904,
+        "title": "Rear Window (1954)",
+        "moyenne": 4.261904761904762,
+        "n": 84,
+        "rang": 3
+      },
+      {
+        "decennie": 1950,
+        "movieId": 926,
+        "title": "All About Eve (1950)",
+        "moyenne": 4.229166666666667,
+        "n": 24,
+        "rang": 4
+      },
+      {
+        "decennie": 1950,
+        "movieId": 933,
+        "title": "To Catch a Thief (1955)",
+        "moyenne": 4.217391304347826,
+        "n": 23,
+        "rang": 5
+      },
+      {
+        "decennie": 1960,
+        "movieId": 1204,
+        "title": "Lawrence of Arabia (1962)",
+        "moyenne": 4.3,
+        "n": 45,
+        "rang": 1
+      },
+      {
+        "decennie": 1960,
+        "movieId": 1276,
+        "title": "Cool Hand Luke (1967)",
+        "moyenne": 4.271929824561403,
+        "n": 57,
+        "rang": 2
+      },
+      {
+        "decennie": 1960,
+        "movieId": 750,
+        "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1964)",
+        "moyenne": 4.268041237113402,
+        "n": 97,
+        "rang": 3
+      },
+      {
+        "decennie": 1960,
+        "movieId": 1267,
+        "title": "Manchurian Candidate, The (1962)",
+        "moyenne": 4.25,
+        "n": 30,
+        "rang": 4
+      },
+      {
+        "decennie": 1960,
+        "movieId": 2160,
+        "title": "Rosemary's Baby (1968)",
+        "moyenne": 4.171875,
+        "n": 32,
+        "rang": 5
+      },
+      {
+        "decennie": 1970,
+        "movieId": 858,
+        "title": "Godfather, The (1972)",
+        "moyenne": 4.2890625,
+        "n": 192,
+        "rang": 1
+      },
+      {
+        "decennie": 1970,
+        "movieId": 1235,
+        "title": "Harold and Maude (1971)",
+        "moyenne": 4.288461538461538,
+        "n": 26,
+        "rang": 2
+      },
+      {
+        "decennie": 1970,
+        "movieId": 1221,
+        "title": "Godfather: Part II, The (1974)",
+        "moyenne": 4.25968992248062,
+        "n": 129,
+        "rang": 3
+      },
+      {
+        "decennie": 1970,
+        "movieId": 260,
+        "title": "Star Wars: Episode IV - A New Hope (1977)",
+        "moyenne": 4.231075697211155,
+        "n": 251,
+        "rang": 4
+      },
+      {
+        "decennie": 1970,
+        "movieId": 1208,
+        "title": "Apocalypse Now (1979)",
+        "moyenne": 4.219626168224299,
+        "n": 107,
+        "rang": 5
+      },
+      {
+        "decennie": 1980,
+        "movieId": 1197,
+        "title": "Princess Bride, The (1987)",
+        "moyenne": 4.232394366197183,
+        "n": 142,
+        "rang": 1
+      },
+      {
+        "decennie": 1980,
+        "movieId": 1196,
+        "title": "Star Wars: Episode V - The Empire Strikes Back (1980)",
+        "moyenne": 4.2156398104265405,
+        "n": 211,
+        "rang": 2
+      },
+      {
+        "decennie": 1980,
+        "movieId": 1233,
+        "title": "Boot, Das (Boat, The) (1981)",
+        "moyenne": 4.2125,
+        "n": 40,
+        "rang": 3
+      },
+      {
+        "decennie": 1980,
+        "movieId": 1198,
+        "title": "Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark) (1981)",
+        "moyenne": 4.2075,
+        "n": 200,
+        "rang": 4
+      },
+      {
+        "decennie": 1980,
+        "movieId": 1228,
+        "title": "Raging Bull (1980)",
+        "moyenne": 4.1875,
+        "n": 40,
+        "rang": 5
+      },
+      {
+        "decennie": 1990,
+        "movieId": 318,
+        "title": "Shawshank Redemption, The (1994)",
+        "moyenne": 4.429022082018927,
+        "n": 317,
+        "rang": 1
+      },
+      {
+        "decennie": 1990,
+        "movieId": 475,
+        "title": "In the Name of the Father (1993)",
+        "moyenne": 4.3,
+        "n": 25,
+        "rang": 2
+      },
+      {
+        "decennie": 1990,
+        "movieId": 246,
+        "title": "Hoop Dreams (1994)",
+        "moyenne": 4.293103448275862,
+        "n": 29,
+        "rang": 3
+      },
+      {
+        "decennie": 1990,
+        "movieId": 2959,
+        "title": "Fight Club (1999)",
+        "moyenne": 4.272935779816514,
+        "n": 218,
+        "rang": 4
+      },
+      {
+        "decennie": 1990,
+        "movieId": 1213,
+        "title": "Goodfellas (1990)",
+        "moyenne": 4.25,
+        "n": 126,
+        "rang": 5
+      },
+      {
+        "decennie": 2000,
+        "movieId": 48516,
+        "title": "Departed, The (2006)",
+        "moyenne": 4.252336448598131,
+        "n": 107,
+        "rang": 1
+      },
+      {
+        "decennie": 2000,
+        "movieId": 58559,
+        "title": "Dark Knight, The (2008)",
+        "moyenne": 4.238255033557047,
+        "n": 149,
+        "rang": 2
+      },
+      {
+        "decennie": 2000,
+        "movieId": 3275,
+        "title": "Boondock Saints, The (2000)",
+        "moyenne": 4.22093023255814,
+        "n": 43,
+        "rang": 3
+      },
+      {
+        "decennie": 2000,
+        "movieId": 4973,
+        "title": "Amelie (Fabuleux destin d'Amélie Poulain, Le) (2001)",
+        "moyenne": 4.183333333333334,
+        "n": 120,
+        "rang": 4
+      },
+      {
+        "decennie": 2000,
+        "movieId": 7361,
+        "title": "Eternal Sunshine of the Spotless Mind (2004)",
+        "moyenne": 4.1603053435114505,
+        "n": 131,
+        "rang": 5
+      },
+      {
+        "decennie": 2010,
+        "movieId": 168252,
+        "title": "Logan (2017)",
+        "moyenne": 4.28,
+        "n": 25,
+        "rang": 1
+      },
+      {
+        "decennie": 2010,
+        "movieId": 78499,
+        "title": "Toy Story 3 (2010)",
+        "moyenne": 4.109090909090909,
+        "n": 55,
+        "rang": 2
+      },
+      {
+        "decennie": 2010,
+        "movieId": 92259,
+        "title": "Intouchables (2011)",
+        "moyenne": 4.108108108108108,
+        "n": 37,
+        "rang": 3
+      },
+      {
+        "decennie": 2010,
+        "movieId": 79132,
+        "title": "Inception (2010)",
+        "moyenne": 4.066433566433567,
+        "n": 143,
+        "rang": 4
+      },
+      {
+        "decennie": 2010,
+        "movieId": 112852,
+        "title": "Guardians of the Galaxy (2014)",
+        "moyenne": 4.0508474576271185,
+        "n": 59,
+        "rang": 5
+      }
+    ],
+    "volume_mensuel": [
+      {
+        "rating_year": 1996,
+        "rating_month": 3,
+        "n": 58
+      },
+      {
+        "rating_year": 1996,
+        "rating_month": 4,
+        "n": 165
+      },
+      {
+        "rating_year": 1996,
+        "rating_month": 5,
+        "n": 832
+      },
+      {
+        "rating_year": 1996,
+        "rating_month": 6,
+        "n": 883
+      },
+      {
+        "rating_year": 1996,
+        "rating_month": 7,
+        "n": 489
+      },
+      {
+        "rating_year": 1996,
+        "rating_month": 8,
+        "n": 1010
+      },
+      {
+        "rating_year": 1996,
+        "rating_month": 9,
+        "n": 384
+      },
+      {
+        "rating_year": 1996,
+        "rating_month": 10,
+        "n": 935
+      },
+      {
+        "rating_year": 1996,
+        "rating_month": 11,
+        "n": 978
+      },
+      {
+        "rating_year": 1996,
+        "rating_month": 12,
+        "n": 306
+      },
+      {
+        "rating_year": 1997,
+        "rating_month": 1,
+        "n": 250
+      },
+      {
+        "rating_year": 1997,
+        "rating_month": 2,
+        "n": 323
+      },
+      {
+        "rating_year": 1997,
+        "rating_month": 3,
+        "n": 398
+      },
+      {
+        "rating_year": 1997,
+        "rating_month": 4,
+        "n": 219
+      },
+      {
+        "rating_year": 1997,
+        "rating_month": 5,
+        "n": 303
+      },
+      {
+        "rating_year": 1997,
+        "rating_month": 6,
+        "n": 84
+      },
+      {
+        "rating_year": 1997,
+        "rating_month": 7,
+        "n": 70
+      },
+      {
+        "rating_year": 1997,
+        "rating_month": 9,
+        "n": 236
+      },
+      {
+        "rating_year": 1997,
+        "rating_month": 10,
+        "n": 1
+      },
+      {
+        "rating_year": 1997,
+        "rating_month": 11,
+        "n": 4
+      },
+      {
+        "rating_year": 1997,
+        "rating_month": 12,
+        "n": 28
+      },
+      {
+        "rating_year": 1998,
+        "rating_month": 1,
+        "n": 57
+      },
+      {
+        "rating_year": 1998,
+        "rating_month": 2,
+        "n": 1
+      },
+      {
+        "rating_year": 1998,
+        "rating_month": 3,
+        "n": 130
+      },
+      {
+        "rating_year": 1998,
+        "rating_month": 5,
+        "n": 32
+      },
+      {
+        "rating_year": 1998,
+        "rating_month": 6,
+        "n": 43
+      },
+      {
+        "rating_year": 1998,
+        "rating_month": 7,
+        "n": 113
+      },
+      {
+        "rating_year": 1998,
+        "rating_month": 8,
+        "n": 119
+      },
+      {
+        "rating_year": 1998,
+        "rating_month": 10,
+        "n": 1
+      },
+      {
+        "rating_year": 1998,
+        "rating_month": 11,
+        "n": 4
+      },
+      {
+        "rating_year": 1998,
+        "rating_month": 12,
+        "n": 7
+      },
+      {
+        "rating_year": 1999,
+        "rating_month": 1,
+        "n": 4
+      },
+      {
+        "rating_year": 1999,
+        "rating_month": 2,
+        "n": 32
+      },
+      {
+        "rating_year": 1999,
+        "rating_month": 3,
+        "n": 7
+      },
+      {
+        "rating_year": 1999,
+        "rating_month": 5,
+        "n": 36
+      },
+      {
+        "rating_year": 1999,
+        "rating_month": 6,
+        "n": 3
+      },
+      {
+        "rating_year": 1999,
+        "rating_month": 7,
+        "n": 4
+      },
+      {
+        "rating_year": 1999,
+        "rating_month": 8,
+        "n": 3
+      },
+      {
+        "rating_year": 1999,
+        "rating_month": 9,
+        "n": 1
+      },
+      {
+        "rating_year": 1999,
+        "rating_month": 10,
+        "n": 971
+      },
+      {
+        "rating_year": 1999,
+        "rating_month": 11,
+        "n": 660
+      },
+      {
+        "rating_year": 1999,
+        "rating_month": 12,
+        "n": 718
+      },
+      {
+        "rating_year": 2000,
+        "rating_month": 1,
+        "n": 297
+      },
+      {
+        "rating_year": 2000,
+        "rating_month": 2,
+        "n": 303
+      },
+      {
+        "rating_year": 2000,
+        "rating_month": 3,
+        "n": 779
+      },
+      {
+        "rating_year": 2000,
+        "rating_month": 4,
+        "n": 622
+      },
+      {
+        "rating_year": 2000,
+        "rating_month": 5,
+        "n": 157
+      },
+      {
+        "rating_year": 2000,
+        "rating_month": 6,
+        "n": 1180
+      },
+      {
+        "rating_year": 2000,
+        "rating_month": 7,
+        "n": 1081
+      },
+      {
+        "rating_year": 2000,
+        "rating_month": 8,
+        "n": 2319
+      },
+      {
+        "rating_year": 2000,
+        "rating_month": 9,
+        "n": 298
+      },
+      {
+        "rating_year": 2000,
+        "rating_month": 10,
+        "n": 959
+      },
+      {
+        "rating_year": 2000,
+        "rating_month": 11,
+        "n": 1476
+      },
+      {
+        "rating_year": 2000,
+        "rating_month": 12,
+        "n": 590
+      },
+      {
+        "rating_year": 2001,
+        "rating_month": 1,
+        "n": 1107
+      },
+      {
+        "rating_year": 2001,
+        "rating_month": 2,
+        "n": 69
+      },
+      {
+        "rating_year": 2001,
+        "rating_month": 3,
+        "n": 37
+      },
+      {
+        "rating_year": 2001,
+        "rating_month": 4,
+        "n": 160
+      },
+      {
+        "rating_year": 2001,
+        "rating_month": 5,
+        "n": 302
+      },
+      {
+        "rating_year": 2001,
+        "rating_month": 6,
+        "n": 177
+      },
+      {
+        "rating_year": 2001,
+        "rating_month": 7,
+        "n": 577
+      },
+      {
+        "rating_year": 2001,
+        "rating_month": 8,
+        "n": 244
+      },
+      {
+        "rating_year": 2001,
+        "rating_month": 9,
+        "n": 188
+      },
+      {
+        "rating_year": 2001,
+        "rating_month": 10,
+        "n": 306
+      },
+      {
+        "rating_year": 2001,
+        "rating_month": 11,
+        "n": 288
+      },
+      {
+        "rating_year": 2001,
+        "rating_month": 12,
+        "n": 467
+      },
+      {
+        "rating_year": 2002,
+        "rating_month": 1,
+        "n": 66
+      },
+      {
+        "rating_year": 2002,
+        "rating_month": 2,
+        "n": 148
+      },
+      {
+        "rating_year": 2002,
+        "rating_month": 3,
+        "n": 78
+      },
+      {
+        "rating_year": 2002,
+        "rating_month": 4,
+        "n": 635
+      },
+      {
+        "rating_year": 2002,
+        "rating_month": 5,
+        "n": 158
+      },
+      {
+        "rating_year": 2002,
+        "rating_month": 6,
+        "n": 84
+      },
+      {
+        "rating_year": 2002,
+        "rating_month": 7,
+        "n": 165
+      },
+      {
+        "rating_year": 2002,
+        "rating_month": 8,
+        "n": 548
+      },
+      {
+        "rating_year": 2002,
+        "rating_month": 9,
+        "n": 671
+      },
+      {
+        "rating_year": 2002,
+        "rating_month": 10,
+        "n": 363
+      },
+      {
+        "rating_year": 2002,
+        "rating_month": 11,
+        "n": 41
+      },
+      {
+        "rating_year": 2002,
+        "rating_month": 12,
+        "n": 521
+      },
+      {
+        "rating_year": 2003,
+        "rating_month": 1,
+        "n": 501
+      },
+      {
+        "rating_year": 2003,
+        "rating_month": 2,
+        "n": 156
+      },
+      {
+        "rating_year": 2003,
+        "rating_month": 3,
+        "n": 842
+      },
+      {
+        "rating_year": 2003,
+        "rating_month": 4,
+        "n": 45
+      },
+      {
+        "rating_year": 2003,
+        "rating_month": 5,
+        "n": 608
+      },
+      {
+        "rating_year": 2003,
+        "rating_month": 6,
+        "n": 872
+      },
+      {
+        "rating_year": 2003,
+        "rating_month": 7,
+        "n": 275
+      },
+      {
+        "rating_year": 2003,
+        "rating_month": 8,
+        "n": 104
+      },
+      {
+        "rating_year": 2003,
+        "rating_month": 9,
+        "n": 221
+      },
+      {
+        "rating_year": 2003,
+        "rating_month": 10,
+        "n": 120
+      },
+      {
+        "rating_year": 2003,
+        "rating_month": 11,
+        "n": 86
+      },
+      {
+        "rating_year": 2003,
+        "rating_month": 12,
+        "n": 184
+      },
+      {
+        "rating_year": 2004,
+        "rating_month": 1,
+        "n": 139
+      },
+      {
+        "rating_year": 2004,
+        "rating_month": 2,
+        "n": 160
+      },
+      {
+        "rating_year": 2004,
+        "rating_month": 3,
+        "n": 216
+      },
+      {
+        "rating_year": 2004,
+        "rating_month": 4,
+        "n": 111
+      },
+      {
+        "rating_year": 2004,
+        "rating_month": 5,
+        "n": 544
+      },
+      {
+        "rating_year": 2004,
+        "rating_month": 6,
+        "n": 213
+      },
+      {
+        "rating_year": 2004,
+        "rating_month": 7,
+        "n": 220
+      },
+      {
+        "rating_year": 2004,
+        "rating_month": 8,
+        "n": 203
+      },
+      {
+        "rating_year": 2004,
+        "rating_month": 9,
+        "n": 874
+      },
+      {
+        "rating_year": 2004,
+        "rating_month": 10,
+        "n": 127
+      },
+      {
+        "rating_year": 2004,
+        "rating_month": 11,
+        "n": 425
+      },
+      {
+        "rating_year": 2004,
+        "rating_month": 12,
+        "n": 47
+      },
+      {
+        "rating_year": 2005,
+        "rating_month": 1,
+        "n": 1172
+      },
+      {
+        "rating_year": 2005,
+        "rating_month": 2,
+        "n": 445
+      },
+      {
+        "rating_year": 2005,
+        "rating_month": 3,
+        "n": 1041
+      },
+      {
+        "rating_year": 2005,
+        "rating_month": 4,
+        "n": 966
+      },
+      {
+        "rating_year": 2005,
+        "rating_month": 5,
+        "n": 879
+      },
+      {
+        "rating_year": 2005,
+        "rating_month": 6,
+        "n": 411
+      },
+      {
+        "rating_year": 2005,
+        "rating_month": 7,
+        "n": 278
+      },
+      {
+        "rating_year": 2005,
+        "rating_month": 8,
+        "n": 173
+      },
+      {
+        "rating_year": 2005,
+        "rating_month": 9,
+        "n": 239
+      },
+      {
+        "rating_year": 2005,
+        "rating_month": 10,
+        "n": 95
+      },
+      {
+        "rating_year": 2005,
+        "rating_month": 11,
+        "n": 54
+      },
+      {
+        "rating_year": 2005,
+        "rating_month": 12,
+        "n": 60
+      },
+      {
+        "rating_year": 2006,
+        "rating_month": 1,
+        "n": 302
+      },
+      {
+        "rating_year": 2006,
+        "rating_month": 2,
+        "n": 185
+      },
+      {
+        "rating_year": 2006,
+        "rating_month": 3,
+        "n": 106
+      },
+      {
+        "rating_year": 2006,
+        "rating_month": 4,
+        "n": 150
+      },
+      {
+        "rating_year": 2006,
+        "rating_month": 5,
+        "n": 128
+      },
+      {
+        "rating_year": 2006,
+        "rating_month": 6,
+        "n": 32
+      },
+      {
+        "rating_year": 2006,
+        "rating_month": 7,
+        "n": 77
+      },
+      {
+        "rating_year": 2006,
+        "rating_month": 8,
+        "n": 265
+      },
+      {
+        "rating_year": 2006,
+        "rating_month": 9,
+        "n": 1025
+      },
+      {
+        "rating_year": 2006,
+        "rating_month": 10,
+        "n": 937
+      },
+      {
+        "rating_year": 2006,
+        "rating_month": 11,
+        "n": 376
+      },
+      {
+        "rating_year": 2006,
+        "rating_month": 12,
+        "n": 476
+      },
+      {
+        "rating_year": 2007,
+        "rating_month": 1,
+        "n": 534
+      },
+      {
+        "rating_year": 2007,
+        "rating_month": 2,
+        "n": 1670
+      },
+      {
+        "rating_year": 2007,
+        "rating_month": 3,
+        "n": 281
+      },
+      {
+        "rating_year": 2007,
+        "rating_month": 4,
+        "n": 179
+      },
+      {
+        "rating_year": 2007,
+        "rating_month": 5,
+        "n": 1349
+      },
+      {
+        "rating_year": 2007,
+        "rating_month": 6,
+        "n": 661
+      },
+      {
+        "rating_year": 2007,
+        "rating_month": 7,
+        "n": 64
+      },
+      {
+        "rating_year": 2007,
+        "rating_month": 8,
+        "n": 1039
+      },
+      {
+        "rating_year": 2007,
+        "rating_month": 9,
+        "n": 365
+      },
+      {
+        "rating_year": 2007,
+        "rating_month": 10,
+        "n": 108
+      },
+      {
+        "rating_year": 2007,
+        "rating_month": 11,
+        "n": 595
+      },
+      {
+        "rating_year": 2007,
+        "rating_month": 12,
+        "n": 269
+      },
+      {
+        "rating_year": 2008,
+        "rating_month": 1,
+        "n": 880
+      },
+      {
+        "rating_year": 2008,
+        "rating_month": 2,
+        "n": 276
+      },
+      {
+        "rating_year": 2008,
+        "rating_month": 3,
+        "n": 256
+      },
+      {
+        "rating_year": 2008,
+        "rating_month": 4,
+        "n": 240
+      },
+      {
+        "rating_year": 2008,
+        "rating_month": 5,
+        "n": 161
+      },
+      {
+        "rating_year": 2008,
+        "rating_month": 6,
+        "n": 74
+      },
+      {
+        "rating_year": 2008,
+        "rating_month": 7,
+        "n": 354
+      },
+      {
+        "rating_year": 2008,
+        "rating_month": 8,
+        "n": 644
+      },
+      {
+        "rating_year": 2008,
+        "rating_month": 9,
+        "n": 328
+      },
+      {
+        "rating_year": 2008,
+        "rating_month": 10,
+        "n": 179
+      },
+      {
+        "rating_year": 2008,
+        "rating_month": 11,
+        "n": 150
+      },
+      {
+        "rating_year": 2008,
+        "rating_month": 12,
+        "n": 809
+      },
+      {
+        "rating_year": 2009,
+        "rating_month": 1,
+        "n": 504
+      },
+      {
+        "rating_year": 2009,
+        "rating_month": 2,
+        "n": 494
+      },
+      {
+        "rating_year": 2009,
+        "rating_month": 3,
+        "n": 1085
+      },
+      {
+        "rating_year": 2009,
+        "rating_month": 4,
+        "n": 135
+      },
+      {
+        "rating_year": 2009,
+        "rating_month": 5,
+        "n": 284
+      },
+      {
+        "rating_year": 2009,
+        "rating_month": 6,
+        "n": 80
+      },
+      {
+        "rating_year": 2009,
+        "rating_month": 7,
+        "n": 159
+      },
+      {
+        "rating_year": 2009,
+        "rating_month": 8,
+        "n": 115
+      },
+      {
+        "rating_year": 2009,
+        "rating_month": 9,
+        "n": 210
+      },
+      {
+        "rating_year": 2009,
+        "rating_month": 10,
+        "n": 80
+      },
+      {
+        "rating_year": 2009,
+        "rating_month": 11,
+        "n": 637
+      },
+      {
+        "rating_year": 2009,
+        "rating_month": 12,
+        "n": 375
+      },
+      {
+        "rating_year": 2010,
+        "rating_month": 1,
+        "n": 138
+      },
+      {
+        "rating_year": 2010,
+        "rating_month": 2,
+        "n": 253
+      },
+      {
+        "rating_year": 2010,
+        "rating_month": 3,
+        "n": 345
+      },
+      {
+        "rating_year": 2010,
+        "rating_month": 4,
+        "n": 321
+      },
+      {
+        "rating_year": 2010,
+        "rating_month": 5,
+        "n": 87
+      },
+      {
+        "rating_year": 2010,
+        "rating_month": 6,
+        "n": 358
+      },
+      {
+        "rating_year": 2010,
+        "rating_month": 7,
+        "n": 70
+      },
+      {
+        "rating_year": 2010,
+        "rating_month": 8,
+        "n": 58
+      },
+      {
+        "rating_year": 2010,
+        "rating_month": 9,
+        "n": 81
+      },
+      {
+        "rating_year": 2010,
+        "rating_month": 10,
+        "n": 375
+      },
+      {
+        "rating_year": 2010,
+        "rating_month": 11,
+        "n": 89
+      },
+      {
+        "rating_year": 2010,
+        "rating_month": 12,
+        "n": 126
+      },
+      {
+        "rating_year": 2011,
+        "rating_month": 1,
+        "n": 153
+      },
+      {
+        "rating_year": 2011,
+        "rating_month": 2,
+        "n": 106
+      },
+      {
+        "rating_year": 2011,
+        "rating_month": 3,
+        "n": 85
+      },
+      {
+        "rating_year": 2011,
+        "rating_month": 4,
+        "n": 23
+      },
+      {
+        "rating_year": 2011,
+        "rating_month": 5,
+        "n": 248
+      },
+      {
+        "rating_year": 2011,
+        "rating_month": 6,
+        "n": 180
+      },
+      {
+        "rating_year": 2011,
+        "rating_month": 7,
+        "n": 125
+      },
+      {
+        "rating_year": 2011,
+        "rating_month": 8,
+        "n": 90
+      },
+      {
+        "rating_year": 2011,
+        "rating_month": 9,
+        "n": 286
+      },
+      {
+        "rating_year": 2011,
+        "rating_month": 10,
+        "n": 82
+      },
+      {
+        "rating_year": 2011,
+        "rating_month": 11,
+        "n": 177
+      },
+      {
+        "rating_year": 2011,
+        "rating_month": 12,
+        "n": 135
+      },
+      {
+        "rating_year": 2012,
+        "rating_month": 1,
+        "n": 511
+      },
+      {
+        "rating_year": 2012,
+        "rating_month": 2,
+        "n": 231
+      },
+      {
+        "rating_year": 2012,
+        "rating_month": 3,
+        "n": 623
+      },
+      {
+        "rating_year": 2012,
+        "rating_month": 4,
+        "n": 438
+      },
+      {
+        "rating_year": 2012,
+        "rating_month": 5,
+        "n": 148
+      },
+      {
+        "rating_year": 2012,
+        "rating_month": 6,
+        "n": 203
+      },
+      {
+        "rating_year": 2012,
+        "rating_month": 7,
+        "n": 394
+      },
+      {
+        "rating_year": 2012,
+        "rating_month": 8,
+        "n": 133
+      },
+      {
+        "rating_year": 2012,
+        "rating_month": 9,
+        "n": 897
+      },
+      {
+        "rating_year": 2012,
+        "rating_month": 10,
+        "n": 230
+      },
+      {
+        "rating_year": 2012,
+        "rating_month": 11,
+        "n": 576
+      },
+      {
+        "rating_year": 2012,
+        "rating_month": 12,
+        "n": 272
+      },
+      {
+        "rating_year": 2013,
+        "rating_month": 1,
+        "n": 150
+      },
+      {
+        "rating_year": 2013,
+        "rating_month": 2,
+        "n": 44
+      },
+      {
+        "rating_year": 2013,
+        "rating_month": 3,
+        "n": 57
+      },
+      {
+        "rating_year": 2013,
+        "rating_month": 4,
+        "n": 196
+      },
+      {
+        "rating_year": 2013,
+        "rating_month": 5,
+        "n": 263
+      },
+      {
+        "rating_year": 2013,
+        "rating_month": 6,
+        "n": 48
+      },
+      {
+        "rating_year": 2013,
+        "rating_month": 7,
+        "n": 18
+      },
+      {
+        "rating_year": 2013,
+        "rating_month": 8,
+        "n": 380
+      },
+      {
+        "rating_year": 2013,
+        "rating_month": 9,
+        "n": 265
+      },
+      {
+        "rating_year": 2013,
+        "rating_month": 10,
+        "n": 105
+      },
+      {
+        "rating_year": 2013,
+        "rating_month": 11,
+        "n": 57
+      },
+      {
+        "rating_year": 2013,
+        "rating_month": 12,
+        "n": 81
+      },
+      {
+        "rating_year": 2014,
+        "rating_month": 1,
+        "n": 57
+      },
+      {
+        "rating_year": 2014,
+        "rating_month": 2,
+        "n": 358
+      },
+      {
+        "rating_year": 2014,
+        "rating_month": 3,
+        "n": 13
+      },
+      {
+        "rating_year": 2014,
+        "rating_month": 4,
+        "n": 7
+      },
+      {
+        "rating_year": 2014,
+        "rating_month": 5,
+        "n": 37
+      },
+      {
+        "rating_year": 2014,
+        "rating_month": 6,
+        "n": 84
+      },
+      {
+        "rating_year": 2014,
+        "rating_month": 7,
+        "n": 78
+      },
+      {
+        "rating_year": 2014,
+        "rating_month": 8,
+        "n": 89
+      },
+      {
+        "rating_year": 2014,
+        "rating_month": 9,
+        "n": 82
+      },
+      {
+        "rating_year": 2014,
+        "rating_month": 10,
+        "n": 116
+      },
+      {
+        "rating_year": 2014,
+        "rating_month": 11,
+        "n": 330
+      },
+      {
+        "rating_year": 2014,
+        "rating_month": 12,
+        "n": 188
+      },
+      {
+        "rating_year": 2015,
+        "rating_month": 1,
+        "n": 375
+      },
+      {
+        "rating_year": 2015,
+        "rating_month": 2,
+        "n": 216
+      },
+      {
+        "rating_year": 2015,
+        "rating_month": 3,
+        "n": 89
+      },
+      {
+        "rating_year": 2015,
+        "rating_month": 4,
+        "n": 207
+      },
+      {
+        "rating_year": 2015,
+        "rating_month": 5,
+        "n": 682
+      },
+      {
+        "rating_year": 2015,
+        "rating_month": 6,
+        "n": 723
+      },
+      {
+        "rating_year": 2015,
+        "rating_month": 7,
+        "n": 910
+      },
+      {
+        "rating_year": 2015,
+        "rating_month": 8,
+        "n": 424
+      },
+      {
+        "rating_year": 2015,
+        "rating_month": 9,
+        "n": 476
+      },
+      {
+        "rating_year": 2015,
+        "rating_month": 10,
+        "n": 230
+      },
+      {
+        "rating_year": 2015,
+        "rating_month": 11,
+        "n": 1839
+      },
+      {
+        "rating_year": 2015,
+        "rating_month": 12,
+        "n": 445
+      },
+      {
+        "rating_year": 2016,
+        "rating_month": 1,
+        "n": 344
+      },
+      {
+        "rating_year": 2016,
+        "rating_month": 2,
+        "n": 576
+      },
+      {
+        "rating_year": 2016,
+        "rating_month": 3,
+        "n": 834
+      },
+      {
+        "rating_year": 2016,
+        "rating_month": 4,
+        "n": 1755
+      },
+      {
+        "rating_year": 2016,
+        "rating_month": 5,
+        "n": 297
+      },
+      {
+        "rating_year": 2016,
+        "rating_month": 6,
+        "n": 103
+      },
+      {
+        "rating_year": 2016,
+        "rating_month": 7,
+        "n": 966
+      },
+      {
+        "rating_year": 2016,
+        "rating_month": 8,
+        "n": 62
+      },
+      {
+        "rating_year": 2016,
+        "rating_month": 9,
+        "n": 355
+      },
+      {
+        "rating_year": 2016,
+        "rating_month": 10,
+        "n": 603
+      },
+      {
+        "rating_year": 2016,
+        "rating_month": 11,
+        "n": 604
+      },
+      {
+        "rating_year": 2016,
+        "rating_month": 12,
+        "n": 204
+      },
+      {
+        "rating_year": 2017,
+        "rating_month": 1,
+        "n": 193
+      },
+      {
+        "rating_year": 2017,
+        "rating_month": 2,
+        "n": 420
+      },
+      {
+        "rating_year": 2017,
+        "rating_month": 3,
+        "n": 549
+      },
+      {
+        "rating_year": 2017,
+        "rating_month": 4,
+        "n": 923
+      },
+      {
+        "rating_year": 2017,
+        "rating_month": 5,
+        "n": 2397
+      },
+      {
+        "rating_year": 2017,
+        "rating_month": 6,
+        "n": 1910
+      },
+      {
+        "rating_year": 2017,
+        "rating_month": 7,
+        "n": 170
+      },
+      {
+        "rating_year": 2017,
+        "rating_month": 8,
+        "n": 221
+      },
+      {
+        "rating_year": 2017,
+        "rating_month": 9,
+        "n": 424
+      },
+      {
+        "rating_year": 2017,
+        "rating_month": 10,
+        "n": 225
+      },
+      {
+        "rating_year": 2017,
+        "rating_month": 11,
+        "n": 230
+      },
+      {
+        "rating_year": 2017,
+        "rating_month": 12,
+        "n": 536
+      },
+      {
+        "rating_year": 2018,
+        "rating_month": 1,
+        "n": 950
+      },
+      {
+        "rating_year": 2018,
+        "rating_month": 2,
+        "n": 1169
+      },
+      {
+        "rating_year": 2018,
+        "rating_month": 3,
+        "n": 971
+      },
+      {
+        "rating_year": 2018,
+        "rating_month": 4,
+        "n": 230
+      },
+      {
+        "rating_year": 2018,
+        "rating_month": 5,
+        "n": 951
+      },
+      {
+        "rating_year": 2018,
+        "rating_month": 6,
+        "n": 419
+      },
+      {
+        "rating_year": 2018,
+        "rating_month": 7,
+        "n": 293
+      },
+      {
+        "rating_year": 2018,
+        "rating_month": 8,
+        "n": 831
+      },
+      {
+        "rating_year": 2018,
+        "rating_month": 9,
+        "n": 604
+      }
+    ],
+    "tags_frequents": [
+      {
+        "tag": "in netflix queue",
+        "n": 131,
+        "films": 131
+      },
+      {
+        "tag": "atmospheric",
+        "n": 41,
+        "films": 37
+      },
+      {
+        "tag": "funny",
+        "n": 24,
+        "films": 22
+      },
+      {
+        "tag": "superhero",
+        "n": 24,
+        "films": 22
+      },
+      {
+        "tag": "surreal",
+        "n": 24,
+        "films": 22
+      },
+      {
+        "tag": "thought-provoking",
+        "n": 24,
+        "films": 19
+      },
+      {
+        "tag": "disney",
+        "n": 23,
+        "films": 22
+      },
+      {
+        "tag": "sci-fi",
+        "n": 23,
+        "films": 19
+      },
+      {
+        "tag": "quirky",
+        "n": 22,
+        "films": 22
+      },
+      {
+        "tag": "religion",
+        "n": 22,
+        "films": 22
+      },
+      {
+        "tag": "dark comedy",
+        "n": 21,
+        "films": 16
+      },
+      {
+        "tag": "psychology",
+        "n": 21,
+        "films": 19
+      },
+      {
+        "tag": "suspense",
+        "n": 21,
+        "films": 19
+      },
+      {
+        "tag": "twist ending",
+        "n": 20,
+        "films": 16
+      },
+      {
+        "tag": "visually appealing",
+        "n": 20,
+        "films": 18
+      },
+      {
+        "tag": "comedy",
+        "n": 19,
+        "films": 19
+      },
+      {
+        "tag": "crime",
+        "n": 19,
+        "films": 19
+      },
+      {
+        "tag": "politics",
+        "n": 19,
+        "films": 19
+      },
+      {
+        "tag": "music",
+        "n": 17,
+        "films": 15
+      },
+      {
+        "tag": "action",
+        "n": 16,
+        "films": 16
+      },
+      {
+        "tag": "dark",
+        "n": 16,
+        "films": 16
+      },
+      {
+        "tag": "high school",
+        "n": 16,
+        "films": 15
+      },
+      {
+        "tag": "mental illness",
+        "n": 16,
+        "films": 15
+      },
+      {
+        "tag": "time travel",
+        "n": 16,
+        "films": 13
+      },
+      {
+        "tag": "aliens",
+        "n": 15,
+        "films": 14
+      },
+      {
+        "tag": "mindfuck",
+        "n": 15,
+        "films": 15
+      },
+      {
+        "tag": "black comedy",
+        "n": 14,
+        "films": 13
+      },
+      {
+        "tag": "dreamlike",
+        "n": 14,
+        "films": 11
+      },
+      {
+        "tag": "space",
+        "n": 14,
+        "films": 12
+      },
+      {
+        "tag": "disturbing",
+        "n": 13,
+        "films": 13
+      }
+    ],
+    "pepites_peu_vues": [
+      {
+        "movieId": 6460,
+        "title": "Trial, The (Procès, Le) (1962)",
+        "moyenne": 4.9,
+        "n": 5
+      },
+      {
+        "movieId": 26810,
+        "title": "Bad Boy Bubby (1993)",
+        "moyenne": 4.833333333333333,
+        "n": 3
+      },
+      {
+        "movieId": 115122,
+        "title": "What We Do in the Shadows (2014)",
+        "moyenne": 4.833333333333333,
+        "n": 3
+      },
+      {
+        "movieId": 177593,
+        "title": "Three Billboards Outside Ebbing, Missouri (2017)",
+        "moyenne": 4.75,
+        "n": 8
+      },
+      {
+        "movieId": 3224,
+        "title": "Woman in the Dunes (Suna no onna) (1964)",
+        "moyenne": 4.75,
+        "n": 4
+      },
+      {
+        "movieId": 7121,
+        "title": "Adam's Rib (1949)",
+        "moyenne": 4.75,
+        "n": 4
+      },
+      {
+        "movieId": 174053,
+        "title": "Black Mirror: White Christmas (2014)",
+        "moyenne": 4.75,
+        "n": 4
+      },
+      {
+        "movieId": 31364,
+        "title": "Memories of Murder (Salinui chueok) (2003)",
+        "moyenne": 4.7,
+        "n": 5
+      },
+      {
+        "movieId": 2239,
+        "title": "Swept Away (Travolti da un insolito destino nell'azzurro mare d'Agosto) (1975)",
+        "moyenne": 4.666666666666667,
+        "n": 6
+      },
+      {
+        "movieId": 1105,
+        "title": "Children of the Corn IV: The Gathering (1996)",
+        "moyenne": 4.666666666666667,
+        "n": 3
+      },
+      {
+        "movieId": 2511,
+        "title": "Long Goodbye, The (1973)",
+        "moyenne": 4.666666666666667,
+        "n": 3
+      },
+      {
+        "movieId": 5833,
+        "title": "Dog Soldiers (2002)",
+        "moyenne": 4.666666666666667,
+        "n": 3
+      },
+      {
+        "movieId": 6345,
+        "title": "Chorus Line, A (1985)",
+        "moyenne": 4.666666666666667,
+        "n": 3
+      },
+      {
+        "movieId": 59141,
+        "title": "Son of Rambow (2007)",
+        "moyenne": 4.666666666666667,
+        "n": 3
+      },
+      {
+        "movieId": 2131,
+        "title": "Autumn Sonata (Höstsonaten) (1978)",
+        "moyenne": 4.625,
+        "n": 4
+      },
+      {
+        "movieId": 38304,
+        "title": "No Direction Home: Bob Dylan (2005)",
+        "moyenne": 4.625,
+        "n": 4
+      },
+      {
+        "movieId": 43376,
+        "title": "Sophie Scholl: The Final Days (Sophie Scholl - Die letzten Tage) (2005)",
+        "moyenne": 4.625,
+        "n": 4
+      },
+      {
+        "movieId": 55167,
+        "title": "Tekkonkinkreet (Tekkon kinkurîto) (2006)",
+        "moyenne": 4.625,
+        "n": 4
+      },
+      {
+        "movieId": 4334,
+        "title": "Yi Yi (2000)",
+        "moyenne": 4.6,
+        "n": 5
+      },
+      {
+        "movieId": 106642,
+        "title": "Day of the Doctor, The (2013)",
+        "moyenne": 4.571428571428571,
+        "n": 7
+      },
+      {
+        "movieId": 3152,
+        "title": "Last Picture Show, The (1971)",
+        "moyenne": 4.5,
+        "n": 8
+      },
+      {
+        "movieId": 3201,
+        "title": "Five Easy Pieces (1970)",
+        "moyenne": 4.5,
+        "n": 8
+      },
+      {
+        "movieId": 3266,
+        "title": "Man Bites Dog (C'est arrivé près de chez vous) (1992)",
+        "moyenne": 4.5,
+        "n": 6
+      },
+      {
+        "movieId": 1192,
+        "title": "Paris Is Burning (1990)",
+        "moyenne": 4.5,
+        "n": 5
+      },
+      {
+        "movieId": 2732,
+        "title": "Jules and Jim (Jules et Jim) (1961)",
+        "moyenne": 4.5,
+        "n": 5
+      },
+      {
+        "movieId": 7008,
+        "title": "Last Tango in Paris (Ultimo tango a Parigi) (1972)",
+        "moyenne": 4.5,
+        "n": 5
+      },
+      {
+        "movieId": 158966,
+        "title": "Captain Fantastic (2016)",
+        "moyenne": 4.5,
+        "n": 5
+      },
+      {
+        "movieId": 1046,
+        "title": "Beautiful Thing (1996)",
+        "moyenne": 4.5,
+        "n": 4
+      },
+      {
+        "movieId": 1066,
+        "title": "Shall We Dance (1937)",
+        "moyenne": 4.5,
+        "n": 4
+      },
+      {
+        "movieId": 1733,
+        "title": "Afterglow (1997)",
+        "moyenne": 4.5,
+        "n": 4
+      }
+    ]
+  }
+}

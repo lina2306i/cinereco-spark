@@ -69,6 +69,8 @@ def main():
     out = f"{p['gold']}/graph"
     spark = config.get_spark("cinereco-graph")
     spark.sparkContext.setCheckpointDir(str(config.ROOT / "checkpoints" / "graph"))
+    # Les algorithmes itératifs produisent des plans énormes : limiter leur texte en mémoire.
+    spark.conf.set("spark.sql.maxPlanStringLength", "10000")
 
     train = spark.read.parquet(f"{p['silver']}/train")
     movies = spark.read.parquet(f"{p['silver']}/movies").select("movieId", "title")
@@ -87,7 +89,9 @@ def main():
     vertices = film_vertices.unionByName(user_vertices)
     if film_vertices.count() == 0:
         raise SystemExit("Graphe vide : baisser les seuils dans config.GRAPH")
-    bipartite = GraphFrame(vertices.cache(), edges.cache())
+    # checkpoint() coupe la lignée avant les algorithmes itératifs.
+    film_vertices = film_vertices.checkpoint()
+    bipartite = GraphFrame(vertices.checkpoint(), edges.checkpoint())
     ranks = bipartite.pageRank(resetProbability=0.15, maxIter=10).vertices
     film_ranks = ranks.filter("type = 'movie'").select("movieId", "title", "pagerank").cache()
     top = film_ranks.orderBy(F.desc("pagerank"), "movieId").limit(20).collect()
@@ -97,8 +101,8 @@ def main():
         F.avg(AM.msg).alias("note_recue"), sendToDst=AM.edge["rating"])
 
     # 3. Graphe de films : communautés, composantes, et Pregel pour les vérifier.
-    links = movie_edges(ratings, cfg).cache()
-    films = GraphFrame(film_vertices.cache(), links)
+    links = movie_edges(ratings, cfg).checkpoint()
+    films = GraphFrame(film_vertices, links)
     communities = films.labelPropagation(maxIter=5).select("id", "movieId", "label").cache()
     components = films.connectedComponents().select("id", "component").cache()
     minimum = (films.pregel.setMaxIter(15)

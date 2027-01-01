@@ -92,8 +92,10 @@ def tune_als(train, val, dataset):
     return Pipeline(stages=[als]).fit(train), best
 
 
-def gbt_rmse(train, test, genres):
-    """Second modèle. Sur le train, les moyennes excluent la note à prédire (pas de fuite)."""
+def gbt_rmse(train, test, genres, graph_features=None):
+    """Second modèle. Sur le train, les moyennes excluent la note à prédire (pas de fuite).
+    graph_features : DataFrame optionnel (movieId, graph_score), ex. PageRank du train.
+    """
     mu = train.agg(F.avg("rating")).first()[0]
     names = [r.genre for r in genres.select("genre").distinct().orderBy("genre").collect()]
     hot = genres.groupBy("movieId").agg(F.collect_set("genre").alias("gs")).select(
@@ -107,9 +109,14 @@ def gbt_rmse(train, test, genres):
             n = F.col(f"n_{key}") - (1 if loo else 0)
             s = F.col(f"s_{key}") - (F.col("rating") if loo else F.lit(0))
             df = df.withColumn(f"mean_{key}", F.when(n > 0, s / n).otherwise(mu)).withColumn(f"c_{key}", n)
-        return df.join(hot, "movieId", "left").fillna(0)
+        df = df.join(hot, "movieId", "left").fillna(0)
+        if graph_features is not None:
+            df = df.join(graph_features, "movieId", "left").fillna(0, ["graph_score"])
+        return df
 
     cols = ["mean_userId", "c_userId", "mean_movieId", "c_movieId"] + [f"g{i}" for i in range(len(names))]
+    if graph_features is not None:
+        cols = cols + ["graph_score"]
     pipe = Pipeline(stages=[VectorAssembler(inputCols=cols, outputCol="features"),
                             GBTRegressor(labelCol="rating", maxIter=10 if QUICK else 40,
                                          maxDepth=4, seed=config.SEED)])
@@ -150,6 +157,57 @@ def ranking_metrics(scored, truth):
     for name, metric in (("precision@10", "precisionAtK"), ("ndcg@10", "ndcgAtK")):
         out[name] = RankingEvaluator(metricName=metric, k=config.TOP_K).evaluate(joined)
     return out
+
+
+def ranking_frame(split, seen, candidates, known):
+    """Même pool d'utilisateurs et de films candidats pour toutes les méthodes de top-K."""
+    truth = (split.filter(F.col("rating") >= config.RELEVANT_RATING)
+             .join(known, "userId", "left_semi").join(candidates, "movieId", "left_semi")
+             .groupBy("userId").agg(F.collect_list(F.col("movieId").cast("double")).alias("label")))
+    users = truth.select("userId").orderBy(F.xxhash64("userId")).limit(config.EVAL_USERS)
+    truth = truth.join(users, "userId", "left_semi").cache()
+    pairs = (users.crossJoin(candidates.select("movieId", "n"))
+             .join(seen.select("userId", "movieId"), ["userId", "movieId"], "left_anti").cache())
+    return truth, pairs
+
+
+def evaluate_ranking(truth, pairs, als_model, implicit_model):
+    """Évalue popularité / ALS explicite / ALS implicite sur le même (truth, pairs)."""
+    out = {"utilisateurs": truth.count()}
+    if out["utilisateurs"]:
+        out["popularite"] = ranking_metrics(pairs.withColumn("score", F.col("n")), truth)
+        out["als_explicite"] = ranking_metrics(
+            als_model.transform(pairs).withColumn("score", F.col("prediction")), truth)
+        out["als_implicite"] = ranking_metrics(
+            implicit_model.transform(pairs).withColumn("score", F.col("prediction")), truth)
+    return out
+
+
+def tune_als_implicit(train, truth, pairs, dataset):
+    """Règle rank / regParam / alpha sur la validation via precision@10 uniquement."""
+    grid = ({"rank": [10], "regParam": [0.1, 0.5], "alpha": [1.0, 40.0]} if QUICK
+            else {"rank": [10, 50, 100], "regParam": [0.01, 0.1, 0.5], "alpha": [1.0, 10.0, 40.0]})
+    trials = []
+    for rank, reg, alpha in itertools.product(grid["rank"], grid["regParam"], grid["alpha"]):
+        model = ALS(userCol="userId", itemCol="movieId", ratingCol="rating", implicitPrefs=True,
+                    rank=rank, regParam=reg, alpha=alpha, maxIter=10, coldStartStrategy="drop",
+                    seed=config.SEED, checkpointInterval=5).fit(train)
+        metrics = ranking_metrics(
+            model.transform(pairs).withColumn("score", F.col("prediction")), truth)
+        trial = {"rank": rank, "regParam": reg, "alpha": alpha,
+                 "precision@10": metrics["precision@10"], "ndcg@10": metrics["ndcg@10"]}
+        trials.append(trial)
+        print("essai implicite", trial, flush=True)
+    folder = Path(config.paths(dataset)["metrics"])
+    with open(folder / f"als_implicit_tuning_{dataset}.csv", "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(trials[0]))
+        writer.writeheader()
+        writer.writerows(trials)
+    best = max(trials, key=lambda t: (t["precision@10"], t["ndcg@10"]))
+    model = ALS(userCol="userId", itemCol="movieId", ratingCol="rating", implicitPrefs=True,
+                rank=best["rank"], regParam=best["regParam"], alpha=best["alpha"], maxIter=10,
+                coldStartStrategy="drop", seed=config.SEED, checkpointInterval=5).fit(train)
+    return model, best
 
 
 def main():
@@ -197,29 +255,13 @@ def main():
     # Top-10 : mêmes utilisateurs et mêmes films candidats pour toutes les méthodes.
     candidates = stats["items"].filter(F.col("n") >= config.MIN_CANDIDATE_RATINGS[args.dataset])
     known = train.select("userId").distinct()
-
-    def evaluate(split, seen, implicit_model):
-        truth = (split.filter(F.col("rating") >= config.RELEVANT_RATING)
-                 .join(known, "userId", "left_semi").join(candidates, "movieId", "left_semi")
-                 .groupBy("userId").agg(F.collect_list(F.col("movieId").cast("double")).alias("label")))
-        users = truth.select("userId").orderBy(F.xxhash64("userId")).limit(config.EVAL_USERS)
-        truth = truth.join(users, "userId", "left_semi").cache()
-        pairs = (users.crossJoin(candidates.select("movieId", "n"))
-                 .join(seen.select("userId", "movieId"), ["userId", "movieId"], "left_anti").cache())
-        out = {"utilisateurs": truth.count()}
-        if out["utilisateurs"]:
-            out["popularite"] = ranking_metrics(pairs.withColumn("score", F.col("n")), truth)
-            out["als_explicite"] = ranking_metrics(
-                als_model.transform(pairs).withColumn("score", F.col("prediction")), truth)
-            out["als_implicite"] = ranking_metrics(
-                implicit_model.transform(pairs).withColumn("score", F.col("prediction")), truth)
-        return out
-
-    implicit = ALS(userCol="userId", itemCol="movieId", ratingCol="rating", implicitPrefs=True,
-                   rank=10 if QUICK else 50, regParam=0.1, alpha=1.0, maxIter=10,
-                   coldStartStrategy="drop", seed=config.SEED, checkpointInterval=5).fit(train)
-    result["classement_val"] = evaluate(val, train, implicit)
-    result["classement_test"] = evaluate(test, train.unionByName(val), implicit)
+    val_truth, val_pairs = ranking_frame(val, train, candidates, known)
+    implicit, best_imp = tune_als_implicit(train, val_truth, val_pairs, args.dataset)
+    result["als_implicite_choisi"] = best_imp
+    result["classement_val"] = evaluate_ranking(val_truth, val_pairs, als_model, implicit)
+    # Une seule évaluation test, sans retoucher les hyperparamètres.
+    test_truth, test_pairs = ranking_frame(test, train.unionByName(val), candidates, known)
+    result["classement_test"] = evaluate_ranking(test_truth, test_pairs, als_model, implicit)
 
     # KMeans sur le contenu : k choisi par silhouette.
     scored = []

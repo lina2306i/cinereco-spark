@@ -1,0 +1,13 @@
+{
+  "films": 1068,
+  "utilisateurs": 520,
+  "aretes_biparti": 52429,
+  "aretes_films": 10966,
+  "composantes": 295,
+  "composantes_pregel": 295,
+  "modele": {
+    "rmse_sans_pagerank": 1.0563237418576124,
+    "rmse_avec_pagerank": 1.0564306325312909,
+    "gain": -0.000106890673678528
+  }
+}

@@ -35,8 +35,9 @@ docker compose exec spark-master python3 -m pytest tests -q -p no:cacheprovider
 docker compose start jupyter
 ```
 
-- Interface Spark : http://localhost:8080
-- JupyterLab : http://localhost:8888 (jeton : `cinereco`), notebook `notebooks/01_exploration.ipynb`
+- Interface Spark : http://localhost:8180
+- JupyterLab : http://localhost:8890 (jeton : `cinereco`), notebook `notebooks/01_exploration.ipynb`
+- Kafka (hôte) : `localhost:9192`
 - Un notebook ouvert garde les cœurs du cluster : arrêter son noyau avant un `spark-submit`.
 
 ## Licence

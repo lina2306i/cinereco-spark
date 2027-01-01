@@ -1,0 +1,80 @@
+{
+  "source_contenu": "genres_tags",
+  "als_choisi": {
+    "rank": 10,
+    "regParam": 0.1,
+    "maxIter": 10,
+    "rmse_val": 0.9244057568931919
+  },
+  "hybride": {
+    "beta": 0.0,
+    "k": 2
+  },
+  "lignes_test": 10180,
+  "lignes_retirees_par_als": 9586,
+  "rmse_memes_lignes": {
+    "global_mean": 0.9078445566006179,
+    "item_mean": 0.9043663317840462,
+    "als": 0.8901644353378015,
+    "hybrid": 0.8604069845355133
+  },
+  "rmse_toutes_lignes": {
+    "global_mean": 1.1182807470013347,
+    "item_mean": 1.068017661433295,
+    "hybrid": 1.0605282359963384
+  },
+  "rmse_gbt_toutes_lignes": 1.056002780116438,
+  "demarrage_a_froid": {
+    "lignes": 4367,
+    "rmse_sans_contenu": 1.1679934654134156,
+    "rmse_hybride": 1.153760200251991
+  },
+  "als_implicite_choisi": {
+    "rank": 10,
+    "regParam": 0.1,
+    "alpha": 1.0,
+    "precision@10": 0.02941176470588236,
+    "ndcg@10": 0.05551790487438696
+  },
+  "classement_val": {
+    "utilisateurs": 17,
+    "popularite": {
+      "precision@10": 0.011764705882352941,
+      "ndcg@10": 0.06477815342425296
+    },
+    "als_explicite": {
+      "precision@10": 0.011764705882352943,
+      "ndcg@10": 0.012063717374660296
+    },
+    "als_implicite": {
+      "precision@10": 0.02941176470588236,
+      "ndcg@10": 0.05551790487438696
+    }
+  },
+  "classement_test": {
+    "utilisateurs": 18,
+    "popularite": {
+      "precision@10": 0.08888888888888889,
+      "ndcg@10": 0.1021810409406056
+    },
+    "als_explicite": {
+      "precision@10": 0.027777777777777783,
+      "ndcg@10": 0.030488175230545807
+    },
+    "als_implicite": {
+      "precision@10": 0.07222222222222222,
+      "ndcg@10": 0.07510921830084413
+    }
+  },
+  "kmeans": {
+    "k": 10,
+    "silhouette": 0.38433987536751574
+  },
+  "ecart_rechargement": 0.0,
+  "criteres": {
+    "als_bat_moyenne_globale": true,
+    "als_bat_moyenne_film": true,
+    "top10_bat_popularite": false
+  },
+  "methode_top10": "als_implicite"
+}

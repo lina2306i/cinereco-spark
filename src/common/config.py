@@ -36,10 +36,10 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def get_spark(app_name: str) -> SparkSession:
+def get_spark(app_name: str, master: str | None = None) -> SparkSession:
     """Session Spark : cluster si SPARK_MASTER_URL est défini, sinon local."""
     spark = (SparkSession.builder.appName(app_name)
-             .master(os.environ.get("SPARK_MASTER_URL", "local[*]"))
+             .master(master or os.environ.get("SPARK_MASTER_URL", "local[*]"))
              .config("spark.sql.session.timeZone", "UTC")
              .getOrCreate())
     spark.sparkContext.setLogLevel("WARN")
@@ -51,3 +51,44 @@ def save_metrics(name: str, dataset: str, content: dict) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / f"{name}_{dataset}.json"
     target.write_text(json.dumps(content, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+
+
+# --- Étape 2 : SparkML ---
+ALS_GRID = {"rank": [10, 50, 100], "regParam": [0.01, 0.1, 0.5], "maxIter": [10, 15]}
+CONTENT_DIM = 50
+KMEANS_K = [5, 10, 20]
+EVAL_USERS = 2000          # utilisateurs évalués en top-10
+TOP_K = 10
+RELEVANT_RATING = 4.0
+COLD_ITEM_RATINGS = 10
+MIN_CANDIDATE_RATINGS = {"small": 5, "25m": 50}
+
+
+def model_path(dataset: str, name: str) -> str:
+    return str(ROOT / "models" / dataset / name)
+
+
+# --- Étape 3 : Streaming ---
+WATERMARK = "10 minutes"
+WINDOW = "1 hour"
+SLIDE = "10 minutes"
+MIN_VOTES = {"small": 2, "25m": 20}
+
+
+def stream_paths(dataset: str) -> dict:
+    out = ROOT / "data" / "gold" / dataset / "stream"
+    return {
+        "input": str(ROOT / "data" / "stream_input" / dataset),
+        "trending": str(out / "trending"),
+        "recs": str(out / "recs"),
+        "seen": str(out / "seen"),
+        "checkpoints": str(ROOT / "checkpoints" / dataset / "stream"),
+        "position": str(ROOT / "checkpoints" / dataset / "producer_position"),
+    }
+
+
+# --- Étape 4 : Graphe ---
+GRAPH = {
+    "small": {"min_user": 20, "min_movie": 20, "min_co": 10, "neighbors": 10},
+    "25m": {"min_user": 50, "min_movie": 100, "min_co": 200, "neighbors": 10},
+}
